@@ -7,7 +7,13 @@ function Links({ links }) {
     <ul className="panel__links">
       {links.map((l) => (
         <li key={l.url}>
-          <a href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a>
+          <a
+            href={l.url}
+            target={l.url.startsWith('http') ? '_blank' : undefined}
+            rel={l.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+          >
+            {l.label}
+          </a>
         </li>
       ))}
     </ul>
@@ -69,9 +75,11 @@ export default function ZonePanel({ zoneId, onClose }) {
           <ul className="panel__chips">
             {p.tags.map((t) => <li key={t}>{t}</li>)}
           </ul>
-          <a className="panel__cta" href={p.url} target="_blank" rel="noopener noreferrer">
-            Ver proyecto →
-          </a>
+          {p.url && (
+            <a className="panel__cta" href={p.url} target="_blank" rel="noopener noreferrer">
+              {p.cta || 'Ver proyecto →'}
+            </a>
+          )}
         </div>
       ))}
 
