@@ -3,8 +3,8 @@ import { useFrame } from '@react-three/fiber'
 import { C, Lp } from './lowpoly.jsx'
 import { player } from '../store/player.js'
 
-const SKIN = '#f1b48f'
-const HAIR = '#2a0f3a'
+const SKIN = '#a14b15'
+const HAIR = '#060507'
 
 // Personaje low poly provisional con animaciones "idle" y "caminar" procedurales.
 // Se usa mientras no exista src/assets/models/character.glb (HU-06); su frente es +z y mide ~1.5 de alto.
