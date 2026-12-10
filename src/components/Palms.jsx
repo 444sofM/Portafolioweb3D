@@ -121,9 +121,11 @@ function buildPalms() {
   return list
 }
 
+// Posiciones fijas: las usan el dibujo de las palmeras y sus colisiones.
+export const PALM_SPOTS = buildPalms()
+
 export default function Palms() {
   const leaf1 = useMemo(() => leafGeometry(1.5, 0.34), [])
   const leaf2 = useMemo(() => leafGeometry(1.4, 0.3), [])
-  const palms = useMemo(buildPalms, [])
-  return palms.map((p, i) => <Palm key={i} {...p} leaf1={leaf1} leaf2={leaf2} />)
+  return PALM_SPOTS.map((p, i) => <Palm key={i} {...p} leaf1={leaf1} leaf2={leaf2} />)
 }

@@ -3,14 +3,17 @@ import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { ZONES } from '../data/layout.js'
 import { terrainHeight } from './Terrain.jsx'
+import { useStore } from '../store/useStore.js'
 
 const DURATION = 1.1
 const HOME = { position: new THREE.Vector3(15, 10.5, 15), target: new THREE.Vector3(0, 1, 0) }
 const ease = (t) => 1 - Math.pow(1 - t, 3)
 
-// Al elegir una escena la cámara se acerca; al cerrar el panel vuelve a la vista general.
+// En vista general, al elegir una escena la cámara se acerca; al cerrar el panel vuelve a la vista general.
+// En modo explorar la cámara la maneja FollowCamera y esta no interviene.
 export default function CameraRig({ activeId }) {
   const { camera, controls, size } = useThree()
+  const mode = useStore((s) => s.mode)
   const anim = useRef(null)
   const first = useRef(true)
 
@@ -18,6 +21,10 @@ export default function CameraRig({ activeId }) {
     if (!controls) return
     if (first.current) {
       first.current = false
+      return
+    }
+    if (mode !== 'overview') {
+      anim.current = null
       return
     }
     const zone = ZONES.find((z) => z.id === activeId)
@@ -43,11 +50,11 @@ export default function CameraRig({ activeId }) {
       toPosition,
       toTarget,
     }
-  }, [activeId, camera, controls, size.width])
+  }, [activeId, mode, camera, controls, size.width])
 
   useFrame((_, dt) => {
     const a = anim.current
-    if (!a || !controls) return
+    if (!a || !controls || mode !== 'overview') return
     a.t = Math.min(a.t + dt / DURATION, 1)
     const k = ease(a.t)
     camera.position.lerpVectors(a.fromPosition, a.toPosition, k)

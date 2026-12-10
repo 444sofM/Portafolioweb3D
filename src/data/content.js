@@ -1,3 +1,10 @@
+// Pantalla de video de la isla (HU-18). Guarda tu video en public/media/ y escribe su ruta, p. ej.
+// video: `${import.meta.env.BASE_URL}media/demo.mp4`. Si queda vacío se muestra una pantalla animada de ejemplo.
+export const media = {
+  title: 'Demo 444',
+  video: '',
+}
+
 // Cada clave coincide con una zona interactiva de la isla.
 export const zones = {
   about: {

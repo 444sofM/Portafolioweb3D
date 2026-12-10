@@ -1,4 +1,6 @@
-import { useMemo } from 'react'
+import { Suspense, useMemo } from 'react'
+import { useThree } from '@react-three/fiber'
+import { useTexture } from '@react-three/drei'
 import * as THREE from 'three'
 import { ZONES, ZONE_FLAT_RADIUS } from '../data/layout.js'
 
@@ -41,13 +43,83 @@ function colorForHeight(h) {
   return SHALLOW.clone().lerp(DEEP, t)
 }
 
+const SEGMENTS = 70
+
+function createPlane() {
+  const plane = new THREE.PlaneGeometry(PLANE_SIZE, PLANE_SIZE, SEGMENTS, SEGMENTS)
+  plane.rotateX(-Math.PI / 2)
+  return plane
+}
+
+// Malla de colisión (HT-05): la misma cuadrícula del terreno visible, con índices, para el motor de físicas.
+export function buildCollisionMesh() {
+  const plane = createPlane()
+  const pos = plane.attributes.position
+  for (let i = 0; i < pos.count; i++) pos.setY(i, terrainHeight(pos.getX(i), pos.getZ(i)))
+  return { vertices: new Float32Array(pos.array), indices: new Uint32Array(plane.index.array) }
+}
+
+// ---- Textura de arena -------------------------------------------------------------------
+// Guarda tus imágenes en src/assets/textures/ con "sand" o "arena" en el nombre, por ejemplo:
+//   sand.jpg (color) · sand_normal.jpg · sand_roughness.jpg · sand_ao.jpg
+// Se detectan solas por el nombre (diff/color/albedo, normal/nor, rough, ao). Si no hay ninguna,
+// la isla conserva los colores por vértice de siempre.
+const TILE_SIZE = 4 // unidades de mundo que cubre una repetición de la textura
+const TEXTURE_BRIGHTNESS = 1.35 // compensa que la textura se multiplica por los colores pastel del terreno
+
+const TEXTURE_FILES = import.meta.glob('../assets/textures/*.{jpg,jpeg,png,webp}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+
+const SAND_FILES = Object.entries(TEXTURE_FILES)
+  .map(([path, url]) => ({ name: path.split('/').pop().toLowerCase(), url }))
+  .filter(({ name }) => /sand|arena/.test(name))
+
+function sandTextureUrls() {
+  const find = (re) => SAND_FILES.find(({ name }) => re.test(name))?.url
+  const normalMap = find(/normal|nor_|_nor|nrm/)
+  const roughnessMap = find(/rough/)
+  const aoMap = find(/(^|[^a-z])ao([^a-z]|$)|occlusion/)
+  const map =
+    find(/diff|colou?r|albedo|base/) ??
+    SAND_FILES.find(({ url }) => url !== normalMap && url !== roughnessMap && url !== aoMap)?.url
+  return Object.fromEntries(Object.entries({ map, normalMap, roughnessMap, aoMap }).filter(([, url]) => url))
+}
+
+const SAND_URLS = sandTextureUrls()
+export const hasSandTexture = 'map' in SAND_URLS
+
+function SandMaterial() {
+  const textures = useTexture(SAND_URLS)
+  const { gl } = useThree()
+  useMemo(() => {
+    const repeat = PLANE_SIZE / TILE_SIZE
+    for (const [key, tex] of Object.entries(textures)) {
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping
+      tex.repeat.set(repeat, repeat)
+      tex.anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy())
+      if (key === 'map') tex.colorSpace = THREE.SRGBColorSpace
+      tex.needsUpdate = true
+    }
+  }, [textures, gl])
+
+  return (
+    <meshStandardMaterial
+      vertexColors
+      flatShading
+      roughness={1}
+      color={new THREE.Color(TEXTURE_BRIGHTNESS, TEXTURE_BRIGHTNESS, TEXTURE_BRIGHTNESS)}
+      {...textures}
+    />
+  )
+}
+
 export default function Terrain() {
   const geometry = useMemo(() => {
-    const segments = 70
-    const plane = new THREE.PlaneGeometry(PLANE_SIZE, PLANE_SIZE, segments, segments)
-    plane.rotateX(-Math.PI / 2)
     // Sin índices: cada triángulo tiene su propio color y se ve facetado (low poly)
-    const flat = plane.toNonIndexed()
+    const flat = createPlane().toNonIndexed()
     const pos = flat.attributes.position
     const colors = new Float32Array(pos.count * 3)
     for (let i = 0; i < pos.count; i += 3) {
@@ -65,9 +137,11 @@ export default function Terrain() {
     return flat
   }, [])
 
+  const plain = <meshStandardMaterial vertexColors flatShading roughness={1} />
+
   return (
     <mesh geometry={geometry} receiveShadow>
-      <meshStandardMaterial vertexColors flatShading roughness={1} />
+      {hasSandTexture ? <Suspense fallback={plain}><SandMaterial /></Suspense> : plain}
     </mesh>
   )
 }

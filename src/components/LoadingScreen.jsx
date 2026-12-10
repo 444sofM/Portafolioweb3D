@@ -103,9 +103,9 @@ export default function LoadingScreen({ onEnter, entered, sceneReady }) {
         <p className="loading__subtitle">Bienvenido a mi isla ✨</p>
 
         <ul className="loading__hints" aria-label="Controles">
-          <li>🖱️ Arrastra para girar</li>
-          <li>🔍 Rueda para acercar</li>
-          <li>🏝️ Toca los letreros</li>
+          <li>⌨️ WASD o flechas para caminar</li>
+          <li>🖱️ Arrastra para girar la cámara</li>
+          <li>🏝️ E o clic para interactuar</li>
         </ul>
 
         <div className="loading__status" aria-live="polite">
