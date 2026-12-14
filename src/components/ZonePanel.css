@@ -21,7 +21,7 @@
   to { opacity: 1; transform: none; }
 }
 
-.panel h2 { margin: 0 2rem 0.2rem 0; font-size: 1.6rem; color: #d6347f; }
+.panel h2 { margin: 0 8.5rem 0.2rem 0; font-size: 1.6rem; color: #d6347f; }
 .panel h3 { margin: 1rem 0 0.3rem; font-size: 1.05rem; }
 .panel p { line-height: 1.55; margin: 0.5rem 0; }
 .panel__subtitle { opacity: 0.8; font-weight: 600; }
@@ -40,6 +40,17 @@
   font-size: 1.4rem;
   line-height: 1;
   cursor: pointer;
+}
+
+.panel__language {
+  position: absolute;
+  top: 0.8rem;
+  right: 3.6rem;
+}
+
+.panel__language .language-switch {
+  background: rgba(214, 52, 127, 0.9);
+  box-shadow: none;
 }
 
 .panel__chips {
@@ -117,11 +128,16 @@
   white-space: nowrap;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(214, 70, 140, 0.4);
-  transition: transform 0.15s, background 0.15s;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+  will-change: transform;
 }
 
 .chip:hover,
-.chip--active { background: #9b6bd6; transform: scale(1.08); }
+.chip--active {
+  background: #9b6bd6;
+  border-color: #ffd166;
+  box-shadow: 0 5px 16px rgba(92, 47, 122, 0.55);
+}
 
 @media (max-width: 600px) {
   .panel {
@@ -131,5 +147,10 @@
     bottom: 0.5rem;
     width: auto;
     max-height: 60vh;
+  }
+
+  .panel__language {
+    top: 0.65rem;
+    right: 3.35rem;
   }
 }

@@ -57,7 +57,7 @@
 
 .loading__card {
   position: relative;
-  width: min(92vw, 460px);
+  width: min(92vw, 620px);
   box-sizing: border-box;
   padding: 2rem 1.6rem 1.8rem;
   text-align: center;
@@ -69,6 +69,12 @@
   transform: perspective(900px) rotateY(calc(var(--mx) * 5deg)) rotateX(calc(var(--my) * -5deg));
   transition: transform 0.25s ease-out;
   animation: card-in 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.loading__language {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
 }
 
 @keyframes card-in {
@@ -141,27 +147,68 @@
   opacity: 0.92;
 }
 
+.loading__guide {
+  margin: 0 0 1.1rem;
+  padding: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  background: rgba(73, 27, 84, 0.2);
+  text-align: left;
+}
+
+.loading__guide h2 {
+  margin: 0 0 0.7rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
 .loading__hints {
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.45rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
   padding: 0;
-  margin: 0 0 1.4rem;
+  margin: 0;
 }
 
 .loading__hints li {
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.22);
-  font-size: 0.82rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.65rem 0.7rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 0.8rem;
+  line-height: 1.35;
   transition: transform 0.2s, background 0.2s;
 }
 
 .loading__hints li:hover {
   transform: translateY(-3px);
   background: rgba(255, 255, 255, 0.4);
+}
+
+.loading__hints strong,
+.loading__hints small {
+  display: block;
+}
+
+.loading__hints strong {
+  margin-bottom: 0.12rem;
+  color: #ffe27a;
+  font-size: 0.84rem;
+}
+
+.loading__hints small {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.73rem;
+}
+
+.loading__hint-icon {
+  flex: 0 0 auto;
+  font-size: 1.15rem;
 }
 
 .loading__status {
@@ -247,4 +294,27 @@
     animation: none !important;
     transition: none !important;
   }
+}
+
+@media (max-width: 600px) {
+  .loading__card {
+    width: min(94vw, 430px);
+    padding: 1.4rem 1rem 1.2rem;
+  }
+
+  .loading__guide { padding: 0.7rem; }
+  .loading__hints { grid-template-columns: 1fr; gap: 0.4rem; }
+  .loading__hints li { padding: 0.45rem 0.55rem; }
+  .loading__hints small { font-size: 0.69rem; }
+  .loading__subtitle { margin-bottom: 0.8rem; }
+  .loading__language { top: 0.65rem; right: 0.65rem; }
+}
+
+@media (max-height: 720px) {
+  .loading__card { padding-top: 1rem; padding-bottom: 1rem; }
+  .loading__444 { font-size: 3.5rem; }
+  .loading__subtitle { margin-bottom: 0.6rem; }
+  .loading__guide { margin-bottom: 0.65rem; padding: 0.55rem; }
+  .loading__hints { gap: 0.35rem; }
+  .loading__hints li { padding-block: 0.35rem; }
 }

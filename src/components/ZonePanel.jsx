@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react'
-import { zones } from '../data/content.js'
+import { localizedZones } from '../data/content.js'
+import { ui } from '../data/i18n.jsx'
+import { useStore } from '../store/useStore.js'
+import LanguageSwitch from './LanguageSwitch.jsx'
 import './ZonePanel.css'
 
 function Links({ links }) {
@@ -22,6 +25,9 @@ function Links({ links }) {
 
 export default function ZonePanel({ zoneId, onClose }) {
   const closeRef = useRef(null)
+  const language = useStore((s) => s.language)
+  const zones = localizedZones[language]
+  const t = ui[language]
   const zone = zoneId ? zones[zoneId] : null
 
   useEffect(() => {
@@ -36,7 +42,8 @@ export default function ZonePanel({ zoneId, onClose }) {
 
   return (
     <aside className="panel" role="dialog" aria-labelledby="panel-title">
-      <button ref={closeRef} type="button" className="panel__close" onClick={onClose} aria-label="Cerrar">
+      <div className="panel__language"><LanguageSwitch compact /></div>
+      <button ref={closeRef} type="button" className="panel__close" onClick={onClose} aria-label={t.close}>
         ×
       </button>
       <h2 id="panel-title">{zone.title}</h2>
@@ -77,7 +84,7 @@ export default function ZonePanel({ zoneId, onClose }) {
           </ul>
           {p.url && (
             <a className="panel__cta" href={p.url} target="_blank" rel="noopener noreferrer">
-              {p.cta || 'Ver proyecto →'}
+              {p.cta || t.project}
             </a>
           )}
         </div>

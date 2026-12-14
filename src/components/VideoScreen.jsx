@@ -6,6 +6,7 @@ import { C, Gold, Lp, Neon } from './lowpoly.jsx'
 import { SCREEN, facingCenter } from '../data/layout.js'
 import { media } from '../data/content.js'
 import { terrainHeight } from './Terrain.jsx'
+import { useStore } from '../store/useStore.js'
 
 const { x: X, z: Z } = SCREEN
 const W = 3.2
@@ -23,6 +24,7 @@ function VideoMaterial({ src, playing }) {
 
 // Sin video configurado se dibuja una pantalla animada propia que también se pausa y reproduce.
 function DemoMaterial({ playing }) {
+  const language = useStore((s) => s.language)
   const { ctx, texture } = useMemo(() => {
     const canvas = document.createElement('canvas')
     canvas.width = 512
@@ -47,7 +49,7 @@ function DemoMaterial({ playing }) {
     ctx.fillStyle = '#fff'
     ctx.font = '700 44px system-ui, sans-serif'
     ctx.textAlign = 'center'
-    ctx.fillText(media.title, 256, 100)
+    ctx.fillText(language === 'en' ? 'Portfolio 444' : media.title, 256, 100)
     if (!playing) {
       ctx.fillStyle = 'rgba(0,0,0,0.45)'
       ctx.fillRect(0, 0, 512, 288)

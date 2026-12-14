@@ -6,7 +6,7 @@ export const media = {
 }
 
 // Cada clave coincide con una zona interactiva de la isla.
-export const zones = {
+export const zonesEs = {
   about: {
     label: 'Sobre mí',
     icon: '💄',
@@ -75,3 +75,75 @@ export const zones = {
     ],
   },
 }
+
+export const zonesEn = {
+  about: {
+    label: 'About me',
+    icon: '💄',
+    title: 'Hi, I’m Ana Sofia',
+    subtitle: 'Systems and Computer Engineering · AI and computer vision',
+    paragraphs: [
+      'I am a tenth-semester Systems and Computer Engineering student at Universidad del Valle in Cali. I enjoy building useful digital solutions and exploring how artificial intelligence can solve real-world problems.',
+      'I am currently developing my graduation project in deep learning and computer vision to classify tree species on campus. I have also worked at Essity, contributing to web tools for operational processes.',
+      'I want to keep growing in applied artificial intelligence and computer vision research, strengthening my profile for graduate studies.',
+    ],
+    chips: ['Applied AI', 'Computer vision', 'Web development', 'Cali, Colombia'],
+    groups: [
+      { name: 'Education', items: ['Systems and Computer Engineering · Universidad del Valle · In progress', 'Academic High School Diploma · I.E.T.I. José María Carbonell'] },
+      { name: 'Languages', items: ['Spanish · Native', 'English · B1'] },
+      { name: 'Selected courses', items: ['Google Data Analytics · In progress', 'Database Design with MySQL', 'Software Testing', 'Cybersecurity Essentials · Cisco', 'Introduction to Data Science', 'Power BI', 'Advanced Excel', 'HTML and CSS · Coursera', 'Leadership'] },
+    ],
+  },
+  experience: {
+    label: 'Experience',
+    icon: '🦇',
+    title: 'Professional experience',
+    subtitle: 'Technology applied to real needs',
+    timeline: [
+      { period: 'Current · contract through Feb. 2027', role: 'Engineering Assistant (contractor)', place: 'Essity · Cauca Plant', text: 'I design and develop a web application to manage raw-material unloading appointments. I also support data analysis for KPIs, technical documentation, testing, and collaborative work with agile methodologies.' },
+      { period: 'Professional internship · 6 months', role: 'Systems Engineering Intern', place: 'Essity Familia · Cauca Plant', text: 'I gathered and analyzed requirements, developed and optimized interfaces, and implemented registration, authentication, and profile-management features connected to databases. I also took part in functional testing, incident resolution, documentation, and reporting.' },
+    ],
+  },
+  skills: {
+    label: 'Skills',
+    icon: '🏋️',
+    title: 'My toolbox',
+    subtitle: 'Technology, data, and continuous learning',
+    groups: [
+      { name: 'Languages', items: ['Python', 'Java', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3'] },
+      { name: 'Frameworks and development', items: ['React', 'FastAPI', 'Node.js', 'Express', 'Tailwind CSS', 'Spring Boot'] },
+      { name: 'AI and computer vision', items: ['Deep learning', 'CNN', 'Transfer learning', 'Data augmentation', 'TensorFlow', 'Image classification'] },
+      { name: 'Databases', items: ['PostgreSQL', 'MySQL', 'SQLite', 'SQL Server', 'Oracle', 'MongoDB'] },
+      { name: 'Data and analytics', items: ['Power BI', 'Pandas', 'NumPy', 'Data visualization', 'Reporting', 'KPI indicators'] },
+      { name: 'Cloud and DevOps', items: ['Microsoft Azure', 'Docker', 'Azure DevOps', 'GitHub Actions'] },
+      { name: 'Tools and teamwork', items: ['Git', 'GitHub', 'Figma', 'Scrum', 'Kanban', 'Jira', 'Trello', 'Notion', 'Microsoft Teams', 'Slack'] },
+      { name: 'Other knowledge', items: ['Software testing', 'Cybersecurity', 'Networking and telematics fundamentals', 'Information security'] },
+    ],
+  },
+  projects: {
+    label: 'Projects',
+    icon: '🎧',
+    title: 'Projects',
+    subtitle: 'Ideas connecting software, data, and artificial intelligence',
+    projects: [
+      { name: 'Tree species classification with deep learning', description: 'A graduation project in progress at Universidad del Valle, supervised by Oscar Fernando Bedoya Leiva, Ph.D., and Deisy Chaves Sánchez, Ph.D. I am classifying 10 species on the Meléndez campus with a dataset combining public sources, real campus photographs, and documented synthetic images. I will compare CNNs with transfer learning and data augmentation, validate the models with real images, and integrate the best model into an Android app with species cards.', tags: ['Research', 'Python', 'CNN', 'Transfer learning', 'TensorFlow', 'Android'] },
+      { name: 'Raw-material unloading appointment management', description: 'A web application in development for Essity that replaces manual scheduling with a real-time calendar organized by warehouse and dock. It includes role-based access and reports to support operations.', tags: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'JWT', 'Power BI'] },
+      { name: 'FinanzApp', description: 'A personal, multi-user finance application in development. It includes authentication, support for nine currencies, a chart dashboard, monthly and annual reports, savings goals, and budgets with alerts.', tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'SQLite'] },
+    ],
+  },
+  contact: {
+    label: 'Contact',
+    icon: '🍹',
+    title: 'Let’s talk',
+    subtitle: 'Open to research and development opportunities',
+    paragraphs: ['If you have an opportunity, an idea, or a project we could collaborate on, you can email me or find me on GitHub.'],
+    links: [
+      { label: 'Email · Gmail', url: 'mailto:annamezu65@gmail.com' },
+      { label: 'Email · Universidad del Valle', url: 'mailto:ana.mezu@correounivalle.edu.co' },
+      { label: 'Phone · +57 311 506 6594', url: 'tel:+573115066594' },
+      { label: 'GitHub', url: 'https://github.com/444sofM' },
+    ],
+  },
+}
+
+export const localizedZones = { es: zonesEs, en: zonesEn }

@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useProgress } from '@react-three/drei'
+import { ui } from '../data/i18n.jsx'
+import { useStore } from '../store/useStore.js'
+import LanguageSwitch from './LanguageSwitch.jsx'
 import './IntroScreen.css'
 
 const NAME = 'Ana Sofia Mezu Vargas'
@@ -29,6 +32,8 @@ export default function LoadingScreen({ onEnter, entered, sceneReady }) {
   const { progress: assetsProgress, active } = useProgress()
   const rootRef = useRef(null)
   const [bursts, setBursts] = useState([])
+  const language = useStore((s) => s.language)
+  const t = ui[language]
   // Sin assets externos useProgress se queda en 0, por eso se combina con sceneReady
   const ready = sceneReady && !active
   const progress = ready ? 100 : sceneReady ? assetsProgress : Math.min(assetsProgress, 90)
@@ -87,8 +92,9 @@ export default function LoadingScreen({ onEnter, entered, sceneReady }) {
       ))}
 
       <div className="loading__card">
+        <div className="loading__language"><LanguageSwitch /></div>
         <div className="loading__444">444</div>
-        <p className="loading__kicker">Portafolio 3D</p>
+        <p className="loading__kicker">{t.portfolio}</p>
         <h1 className="loading__name" aria-label={NAME}>
           {WORDS.map((word, w) => (
             <span key={w} className="loading__word" aria-hidden="true">
@@ -100,25 +106,41 @@ export default function LoadingScreen({ onEnter, entered, sceneReady }) {
             </span>
           ))}
         </h1>
-        <p className="loading__subtitle">Bienvenido a mi isla ✨</p>
+        <p className="loading__subtitle">{t.welcome}</p>
 
-        <ul className="loading__hints" aria-label="Controles">
-          <li>⌨️ WASD o flechas para caminar</li>
-          <li>🖱️ Arrastra para girar la cámara</li>
-          <li>🏝️ E o clic para interactuar</li>
-        </ul>
+        <section className="loading__guide" aria-labelledby="controls-title">
+          <h2 id="controls-title">{t.guideTitle}</h2>
+          <ul className="loading__hints">
+            <li>
+              <span className="loading__hint-icon" aria-hidden="true">🚶</span>
+              <span><strong>{t.move}</strong><small>{t.moveIntro}</small></span>
+            </li>
+            <li>
+              <span className="loading__hint-icon" aria-hidden="true">⚡</span>
+              <span><strong>{t.run}</strong><small>{t.runIntro}</small></span>
+            </li>
+            <li>
+              <span className="loading__hint-icon" aria-hidden="true">👀</span>
+              <span><strong>{t.look}</strong><small>{t.lookIntro}</small></span>
+            </li>
+            <li>
+              <span className="loading__hint-icon" aria-hidden="true">🏝️</span>
+              <span><strong>{t.discover}</strong><small>{t.discoverIntro}</small></span>
+            </li>
+          </ul>
+        </section>
 
         <div className="loading__status" aria-live="polite">
           {ready ? (
             <button type="button" className="loading__enter" onClick={onEnter} autoFocus>
-              Entrar a la isla 🌴
+              {t.enter}
             </button>
           ) : (
             <>
               <div className="loading__bar" role="progressbar" aria-valuenow={Math.round(progress)} aria-valuemin={0} aria-valuemax={100}>
                 <div className="loading__bar-fill" style={{ width: `${progress}%` }} />
               </div>
-              <span className="loading__percent">Cargando la isla… {Math.round(progress)}%</span>
+              <span className="loading__percent">{t.loading} {Math.round(progress)}%</span>
             </>
           )}
         </div>
