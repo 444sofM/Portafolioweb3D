@@ -5,7 +5,7 @@ import * as THREE from 'three'
 import modelUrl from '../assets/models/flamingo_balloon.glb?url'
 import roughnessUrl from '../assets/textures/flamingo_baked_roughness.png?url'
 
-const FLOAT_POSITION = [-18.5, 0.12, -9.5]
+const FLOAT_POSITION = [17.5, 0.12, 2.5]
 const MODEL_HEIGHT = 4.5
 
 export default function FlamingoFloat() {
