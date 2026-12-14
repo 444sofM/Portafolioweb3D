@@ -144,13 +144,27 @@
     top: auto;
     left: 0.5rem;
     right: 0.5rem;
-    bottom: 0.5rem;
+    bottom: calc(0.5rem + env(safe-area-inset-bottom));
     width: auto;
     max-height: 60vh;
+    max-height: min(60vh, calc(100dvh - 1rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+    padding: 1.25rem 1rem;
+    border-radius: 20px;
   }
 
   .panel__language {
     top: 0.65rem;
     right: 3.35rem;
   }
+
+  .panel__close {
+    top: 0.55rem;
+    right: 0.6rem;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .panel h2 { font-size: 1.4rem; }
+  .panel__links a,
+  .panel__cta { min-height: 2.75rem; box-sizing: border-box; }
 }

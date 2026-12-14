@@ -6,7 +6,9 @@
   z-index: 10;
   display: grid;
   place-items: center;
-  overflow: hidden;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: max(0.75rem, env(safe-area-inset-top)) 0 max(0.75rem, env(safe-area-inset-bottom));
   color: #fff;
   background:
     radial-gradient(circle at calc(50% + var(--mx) * 6%) calc(40% + var(--my) * 6%), #ff8fc1 0%, transparent 55%),
@@ -298,7 +300,7 @@
 
 @media (max-width: 600px) {
   .loading__card {
-    width: min(94vw, 430px);
+    width: min(calc(100vw - 1rem), 430px);
     padding: 1.4rem 1rem 1.2rem;
   }
 
@@ -317,4 +319,25 @@
   .loading__guide { margin-bottom: 0.65rem; padding: 0.55rem; }
   .loading__hints { gap: 0.35rem; }
   .loading__hints li { padding-block: 0.35rem; }
+}
+
+@media (max-width: 600px), (max-height: 600px) {
+  .loading__card { transform: none; }
+}
+
+@media (max-height: 600px) {
+  .loading { place-items: start center; }
+}
+
+@media (max-width: 600px) and (max-height: 600px) {
+  .loading__card { padding: 0.75rem 0.9rem; }
+  .loading__444 { font-size: 2.8rem; }
+  .loading__kicker { font-size: 0.68rem; }
+  .loading__name { font-size: clamp(1.35rem, 6vw, 1.8rem); }
+  .loading__guide { margin-bottom: 0.5rem; }
+  .loading__hints { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .loading__hints li { padding: 0.3rem; font-size: 0.72rem; }
+  .loading__hint-icon { font-size: 1rem; }
+  .loading__status { min-height: 2.5rem; }
+  .loading__enter { padding: 0.65rem 2rem; }
 }

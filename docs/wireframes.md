@@ -62,7 +62,13 @@ flowchart LR
 +--------------------------------------------+
 ```
 
-## 5. Boceto del personaje (referencia para Blender)
+## 5. Adaptación responsive
+- La bienvenida debe caber en pantallas pequeñas y permitir desplazamiento vertical si la altura disponible es limitada.
+- En móviles, la ayuda y el selector de idioma permanecen en la parte superior; el control táctil y el cambio de vista se colocan en la parte inferior, respetando las áreas seguras del dispositivo.
+- El panel de información se presenta como una hoja inferior en pantallas estrechas y conserva desplazamiento cuando su contenido supera el espacio disponible.
+- En escritorio se mantiene el panel lateral y la distribución original de controles.
+
+## 6. Boceto del personaje (referencia para Blender)
 - Estilo low-poly estilizado, proporciones chibi (cabeza grande).
 - Elementos: mochila, laptop o accesorio de desarrolladora; paleta alineada con la isla.
 - Pendiente: boceto a mano/Figma (frente, perfil, espalda).
