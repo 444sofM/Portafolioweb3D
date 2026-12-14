@@ -26,6 +26,7 @@ function Links({ links }) {
 export default function ZonePanel({ zoneId, onClose }) {
   const closeRef = useRef(null)
   const language = useStore((s) => s.language)
+  const activeProject = useStore((s) => s.activeProject)
   const zones = localizedZones[language]
   const t = ui[language]
   const zone = zoneId ? zones[zoneId] : null
@@ -75,7 +76,9 @@ export default function ZonePanel({ zoneId, onClose }) {
         </div>
       ))}
 
-      {zone.projects?.map((p) => (
+      {zone.projects
+        ?.filter((_, index) => activeProject === null || activeProject === index)
+        .map((p) => (
         <div className="panel__card" key={p.name}>
           <h3>{p.name}</h3>
           <p>{p.description}</p>

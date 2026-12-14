@@ -13,6 +13,7 @@ export const useStore = create((set, get) => ({
   // 'explore': personaje con cámara en tercera persona · 'overview': vista general orbital
   mode: 'overview',
   activeId: null,
+  activeProject: null,
   nearId: null,
   debug: params.has('debug'),
   isTouch,
@@ -22,8 +23,9 @@ export const useStore = create((set, get) => ({
   setSceneReady: () => set({ sceneReady: true }),
   setMode: (mode) => set({ mode }),
   toggleMode: () => set((s) => ({ mode: s.mode === 'explore' ? 'overview' : 'explore' })),
-  setActive: (activeId) => set({ activeId }),
-  closePanel: () => set({ activeId: null }),
+  setActive: (activeId) => set({ activeId, activeProject: null }),
+  setActiveProject: (activeProject) => set({ activeId: 'projects', activeProject }),
+  closePanel: () => set({ activeId: null, activeProject: null }),
   setNear: (nearId) => {
     if (get().nearId !== nearId) set({ nearId })
   },

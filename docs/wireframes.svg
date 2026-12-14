@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1024" viewBox="0 0 1440 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8fc1"/>
+      <stop offset="1" stop-color="#5b4fc4"/>
+    </linearGradient>
+    <style>
+      .title{font:700 38px system-ui;fill:#2a0f3a}.label{font:700 22px system-ui;fill:#4a1d73}
+      .body{font:18px system-ui;fill:#4a2a3d}.white{font:700 18px system-ui;fill:#fff}
+      .zone{fill:#fff2f8;stroke:#ff3d9a;stroke-width:4}.water{fill:#34e6d4;opacity:.8}
+      .panel{fill:#fff8fc;stroke:#d6347f;stroke-width:3}.button{fill:#ff5fa2;stroke:#fff;stroke-width:3}
+    </style>
+  </defs>
+  <rect width="1440" height="1024" fill="url(#bg)"/>
+  <text x="70" y="70" class="title">Portafolio Isla 3D — Wireframes finales</text>
+
+  <g transform="translate(70 115)">
+    <rect width="620" height="780" rx="36" fill="#fff" opacity=".94"/>
+    <text x="40" y="55" class="title">Mapa de navegación</text>
+    <circle cx="310" cy="430" r="275" class="water"/>
+    <ellipse cx="310" cy="430" rx="205" ry="235" fill="#ffd1e6" stroke="#fff" stroke-width="10"/>
+
+    <g transform="translate(215 180)"><rect class="zone" width="190" height="82" rx="24"/><text x="95" y="36" class="label" text-anchor="middle">Experiencia</text><text x="95" y="61" class="body" text-anchor="middle">Cabaña</text></g>
+    <g transform="translate(35 345)"><rect class="zone" width="180" height="82" rx="24"/><text x="90" y="36" class="label" text-anchor="middle">Sobre mí</text><text x="90" y="61" class="body" text-anchor="middle">Tocador</text></g>
+    <g transform="translate(405 345)"><rect class="zone" width="180" height="82" rx="24"/><text x="90" y="36" class="label" text-anchor="middle">Proyectos</text><text x="90" y="61" class="body" text-anchor="middle">3 quioscos</text></g>
+    <g transform="translate(70 565)"><rect class="zone" width="180" height="82" rx="24"/><text x="90" y="36" class="label" text-anchor="middle">Contacto</text><text x="90" y="61" class="body" text-anchor="middle">Playa</text></g>
+    <g transform="translate(370 565)"><rect class="zone" width="180" height="82" rx="24"/><text x="90" y="36" class="label" text-anchor="middle">Habilidades</text><text x="90" y="61" class="body" text-anchor="middle">Gimnasio</text></g>
+    <g transform="translate(225 675)"><circle r="32" fill="#ffd166" stroke="#fff" stroke-width="5"/><text y="8" class="white" text-anchor="middle">TÚ</text></g>
+    <path d="M520 240 C590 205 590 100 520 100" fill="none" stroke="#ff5fa2" stroke-width="8" stroke-dasharray="14 10"/>
+    <text x="480" y="92" class="label">Flamenco 3D</text>
+    <text x="40" y="765" class="body">Los accesos se proyectan desde el mundo 3D y se separan dinámicamente.</text>
+  </g>
+
+  <g transform="translate(735 115)">
+    <rect width="635" height="370" rx="36" fill="#fff" opacity=".94"/>
+    <text x="36" y="55" class="title">Inicio / instrucciones</text>
+    <rect x="95" y="85" width="445" height="175" rx="26" fill="#7441a6" opacity=".25"/>
+    <text x="318" y="125" class="label" text-anchor="middle">¿Cómo explorar la isla?</text>
+    <rect x="115" y="145" width="190" height="80" rx="18" class="panel"/>
+    <rect x="330" y="145" width="190" height="80" rx="18" class="panel"/>
+    <text x="210" y="178" class="label" text-anchor="middle">Mover / correr</text>
+    <text x="425" y="178" class="label" text-anchor="middle">Cámara / interactuar</text>
+    <rect x="220" y="275" width="195" height="52" rx="26" class="button"/>
+    <text x="318" y="308" class="white" text-anchor="middle">Entrar a la isla</text>
+
+    <rect y="420" width="635" height="360" rx="36" fill="#fff" opacity=".94"/>
+    <text x="36" y="475" class="title">Panel de información</text>
+    <rect x="70" y="505" width="495" height="230" rx="24" class="panel"/>
+    <circle cx="520" cy="530" r="18" fill="#ffd6e8"/><text x="520" y="537" class="label" text-anchor="middle">×</text>
+    <text x="95" y="555" class="label">Título de proyecto / zona</text>
+    <text x="95" y="590" class="body">Descripción, tecnologías, experiencia o contacto.</text>
+    <rect x="95" y="620" width="210" height="34" rx="17" fill="#ffe0ee"/>
+    <rect x="320" y="620" width="150" height="34" rx="17" fill="#ffe0ee"/>
+    <rect x="95" y="675" width="180" height="38" rx="19" class="button"/>
+    <text x="185" y="700" class="white" text-anchor="middle">Abrir enlace</text>
+  </g>
+</svg>

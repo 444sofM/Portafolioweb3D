@@ -1,0 +1,17 @@
+{
+  "asset": "src/assets/models/flamingo_balloon.glb",
+  "source": "src/assets/models/flamingo_balloon.obj",
+  "vertices": 2492,
+  "triangles": 4504,
+  "uv_channels": 1,
+  "uv_coordinates": 2492,
+  "zero_area_uv_triangles": 0,
+  "watertight": false,
+  "source_size_bytes": 282880,
+  "glb_size_bytes": 190244,
+  "textures": [
+    "src/assets/textures/flamingo_baked_color.png",
+    "src/assets/textures/flamingo_baked_roughness.png"
+  ],
+  "baking": "Directional key-light and height color variation baked into the 1024px PBR base-color UV map."
+}

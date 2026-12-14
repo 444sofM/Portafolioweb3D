@@ -2,7 +2,7 @@
 // video: `${import.meta.env.BASE_URL}media/demo.mp4`. Si queda vacío se muestra una pantalla animada de ejemplo.
 export const media = {
   title: 'Demo 444',
-  video: '',
+  video: `${import.meta.env.BASE_URL}media/portfolio-demo.mp4`,
 }
 
 // Cada clave coincide con una zona interactiva de la isla.

@@ -28,6 +28,12 @@ export const ZONES = [
 // A esta distancia del centro de una escena aparece el aviso "Presiona E".
 export const INTERACT_RADIUS = 5
 
+export const PROJECT_KIOSKS = [
+  { index: 0, x: -0.8, z: -6.7 },
+  { index: 1, x: 2, z: -6.15 },
+  { index: 2, x: 4.8, z: -6.7 },
+]
+
 // Pantalla de video (HU-18). Su frente mira al centro de la isla.
 export const SCREEN = { x: -12.5, z: 1.2 }
 

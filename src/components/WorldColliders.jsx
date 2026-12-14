@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { CuboidCollider, CylinderCollider, RigidBody, TrimeshCollider } from '@react-three/rapier'
-import { SCREEN, ZONES, facingCenter } from '../data/layout.js'
+import { PROJECT_KIOSKS, SCREEN, ZONES, facingCenter } from '../data/layout.js'
 import { PALM_SPOTS } from './Palms.jsx'
 import { ISLAND_RADIUS, buildCollisionMesh, terrainHeight } from './Terrain.jsx'
 
@@ -56,6 +56,16 @@ function PalmTrunks() {
   ))
 }
 
+function ProjectKioskColliders() {
+  return PROJECT_KIOSKS.map((item) => (
+    <CylinderCollider
+      key={item.index}
+      args={[0.55, 0.22]}
+      position={[item.x, terrainHeight(item.x, item.z) + 0.55, item.z]}
+    />
+  ))
+}
+
 // Colisiones fijas del mundo (HU-11): suelo, borde de la isla, escenas y palmeras.
 export default function WorldColliders() {
   const { vertices, indices } = useMemo(buildCollisionMesh, [])
@@ -65,6 +75,7 @@ export default function WorldColliders() {
       <Boundary />
       <ZoneSolids />
       <PalmTrunks />
+      <ProjectKioskColliders />
     </RigidBody>
   )
 }

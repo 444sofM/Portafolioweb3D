@@ -1,6 +1,6 @@
 # Wireframes
 
-> Versión inicial en texto/Mermaid. Pendiente: pasarlos a Figma/Excalidraw para la entrega (20 oct 2026).
+> Wireframe visual final: [wireframes.svg](wireframes.svg). Puede abrirse directamente en el navegador, Figma o Inkscape.
 
 ## 1. Mapa 2D de la isla (vista superior)
 ```
